@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Anandhan Hotel</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb') no-repeat center/cover;
+      height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .overlay {
+      background: rgba(0,0,0,0.6);
+      height: 100vh;
+      color: white;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      animation: drop 1s ease;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+
+    .hero {
+      text-align: center;
+      padding-top: 80px;
+      animation: fade 2s ease;
+    }
+
+    .hero h1 {
+      font-size: 55px;
+      animation: slide 2s ease;
+    }
+
+    .hero p {
+      font-size: 20px;
+      opacity: 0.8;
+    }
+
+    button {
+      padding: 12px 25px;
+      background: gold;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+      margin-top: 20px;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: orange;
+    }
+
+    .rooms {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      width: 250px;
+      height: 180px;
+      padding: 15px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      transition: 0.3s;
+      animation: float 3s infinite ease-in-out;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: scale(1.1);
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* Popup */
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      background: white;
+      color: black;
+      padding: 20px;
+      border-radius: 10px;
+      display: none;
+      text-align: center;
+    }
+
+    /* Animations */
+    @keyframes slide {
+      from { transform: translateX(-100px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes drop {
+      from { transform: translateY(-100px); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+  <header>
+    <h2>🏨 Anandhan Hotel</h2>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Rooms</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Welcome to Anandhan Hotel 🌴</h1>
+    <p>Luxury | Comfort | Happiness</p>
+    <button onclick="bookRoom()">Book Now</button>
+  </div>
+
+  <div class="rooms">
+    <div class="card">🛏️ Deluxe Room</div>
+    <div class="card">🌊 Sea View Room</div>
+    <div class="card">👑 Royal Suite</div>
+  </div>
+
+</div>
+
+<div class="popup" id="popup">
+  🎉 Booking Successful at Anandhan Hotel!
+  <br><br>
+  <button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+  function bookRoom() {
+    document.getElementById("popup").style.display = "block";
+  }
+
+  function closePopup() {
+    document.getElementById("popup").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
